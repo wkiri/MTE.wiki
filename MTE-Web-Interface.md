@@ -41,17 +41,16 @@ to
 
 ```
 <VirtualHost *:80>
-    ServerAdmin webmaster@flaskhelloworldsite.com
-    ServerName www.flaskhelloworldsite.com
-    ServerAlias flaskhelloworldsite.com
-    ErrorLog /Users/youlu/Sites/FLASKAPPS/helloworldapp/error.log
-    CustomLog /Users/youlu/Sites/FLASKAPPS/helloworldapp/access.log combined
+    ServerAdmin webmaster@dummy-host.example.com
+    ServerName dummy-host.example.com
+    ErrorLog /PATH/TO/HTTPD_HTML_CONTAINER/web_interface/server/error.log
+    CustomLog /PATH/TO/HTTPD_HTML_CONTAINER/web_interface/server/access.log combined
 
-    WSGIDaemonProcess helloworldapp user=www-data group=www-data threads=5
-    WSGIProcessGroup helloworldapp
-    WSGIScriptAlias / /Users/youlu/Sites/FLASKAPPS/helloworldapp/helloworldapp.wsgi
-    Alias /static/ /Users/youlu/Sites/FLASKAPPS/static
-    <Directory /Users/youlu/Sites/FLASKAPPS/static>
+    WSGIDaemonProcess mte user=www-data group=www-data threads=5
+    WSGIProcessGroup mte
+    WSGIScriptAlias / /PATH/TO/HTTPD_HTML_CONTAINER/web_interface/server/solr_adapter_app.wsgi
+    Alias /static/ /PATH/TO/HTTPD_HTML_CONTAINER/web_interface
+    <Directory /PATH/TO/HTTPD_HTML_CONTAINER/web_interface/static>
         WSGIApplicationGroup %{GLOBAL}
         WSGIScriptReloading On
         Order deny,allow
