@@ -1,5 +1,5 @@
 Notes: 
- + The `parser-indexer-py` is hosted on public github at https://github.com/USCDataScience/parser-indexer-py
+ + The `parser-indexer-py` is hosted at https://github.com/USCDataScience/parser-indexer-py
  + This page describes how to setup a Solr index for the first time.  See also [[Add new documents to Solr index]].
 
 ## Setup Solr  
