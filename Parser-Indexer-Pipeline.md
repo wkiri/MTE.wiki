@@ -266,13 +266,10 @@ Delete the docs
 
 `http://localhost:8983/solr/docs/update?stream.body=<delete><query>*:*</query></delete>&commit=true`
 
-Index again
+Then index again:
 
 ```
-python2 /proj/mte/parser-indexer-py/src/parserindexer/indexer.py \
+python $MTE_HOME/parser-indexer-py/src/parserindexer/indexer.py \
    -s http://localhost:8983/solr/docs \
-   -i /proj/mte/data/mteuser-work/Tika-Grobid-Parsed-lpsc15n16.jl
-python2 /proj/mte/parser-indexer-py/src/parserindexer/brat_ann_indexer.py  \
-   -s http://localhost:8983/solr/docs \
-   -i /proj/mte/data/mteuser-work/paths/lpsc15n16-paths.list
+   -i out.jl
 ```
