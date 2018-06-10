@@ -23,10 +23,11 @@ Note: The setup instructions are not included for the above requirements but exp
 
  * [Apache Solr 6.x or newer](http://lucene.apache.org/solr/)
  * [Apache Tika 1.13 or newer](http://tika.apache.org)
- * [Parser-indexer-py](https://github.com/USCDataScience/parser-indexer-py)
+ * [Grobid Parser](https://github.com/kermitt2/grobid)
  * [Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/)
  * [Tika-CoreNLP NER addon](https://github.com/thammegowda/tika-ner-corenlp)
- * [Grobid Parser](https://github.com/kermitt2/grobid)
+ * [jSRE](https://hlt-nlp.fbk.eu/technologies/jsre) for relation extraction
+ * [Parser-indexer-py](https://github.com/USCDataScience/parser-indexer-py)
 
 Note: The setup instructions for the above are included in this page
  
@@ -54,7 +55,6 @@ Let us create a directory for MTE to place all the modules
 
 ```
 export MTE_HOME=/proj/mte
-# Or export MTE_HOME=$HOME/jpl-mte
 mkdir $MTE_HOME
 ```
 
@@ -93,6 +93,9 @@ Add the StanfordCoreNLP.properties file, which is customized for us
 Add the corenlpserver.sh file, which starts the server and points to the properties file
 # We don't have to build this, it is ready to run
 ```
+**Get jSRE**
+Create a directory, store it in $JSRE_HOME, and install [jSRE](https://hlt-nlp.fbk.eu/technologies/jsre) there.
+
 ### Building the source code
 
 **Build Grobid module**
@@ -183,18 +186,20 @@ pip install pycorenlp
 ### Parse PDFs
 ```
 find <pdf-dir> -name *.pdf > input-pdfs.list  # create a list of pdfs to be indexed
+# You will need to train these models or ask us for a copy of this one.
+NER_MODEL=$MTE_HOME/trained_models/ner_model_train_62r15v3_emt_gazette.ser.gz
+JSRE_MODEL=$MTE_HOME/trained_models/jSRE-lpsc15-merged-binary.model
 # Parse them.
-NER_MODEL=$MTE_HOME/stanford-corenlp-mte/ner_model_train_63r15v2_685k14-no-ref_384k15-no-ref.ser.gz
-PARSER=$MTE_HOME/parser-indexer-py/src/parserindexer/corenlpparser.py
-python $PARSER -n $NER_MODEL -li input-pdfs.list -o corenlp-out.jl
+PARSER=$MTE_HOME/parser-indexer-py/src/parserindexer/parse_all.py
+python $PARSER -n $NER_MODEL -j $JSRE_LOCATION -m $JSRE_MODEL -li input-pdfs.list -o out.jl
 ```
 The above parser works only if all the services {Tika Server, Grobid, CoreNLP} are running as expected.
-It sent PDFs to Tika and Grobid for extractions. Then it used CoreNLP to detect named entities as per the specified model $NER_MODEL.
+It sends PDFs to Tika and Grobid for extractions. Then it uses CoreNLP to detect named entities as per the specified model $NER_MODEL and jSRE to identify relations using $JSRE_MODEL (for which you must point to your jSRE installation at $JSRE_LOCATION).
 The full description of the arguments to the script is as follows:
 ```
-[mteuser@buffalo work]$ python $MTE_HOME/parser-indexer-py/src/parserindexer/corenlpparser.py -h
-usage: CoreNLPParser [-h] [-v] (-i IN | -li LIST) -o OUT [-p TIKA_URL]
-                     [-c CORENLP_URL] [-n NER_MODEL]
+[mteuser@buffalo work]$ python $MTE_HOME/parser-indexer-py/src/parserindexer/parse_all.py -h
+usage: ParseAll [-h] [-v] (-i IN | -li LIST) -o OUT [-p TIKA_URL]
+                [-c CORENLP_URL] [-n NER_MODEL] -j JSRE -m JSRE_MODEL
 
 This tool can parse files.
 
@@ -212,10 +217,13 @@ optional arguments:
                         CoreNLP Server URL (default: http://localhost:9000)
   -n NER_MODEL, --ner-model NER_MODEL
                         Path (on Server side) to NER model (default: None)
+  -j JSRE, --jsre JSRE  Path to jSRE installation directory. (default: None)
+  -m JSRE_MODEL, --jsre-model JSRE_MODEL
+                        Base path to jSRE models. (default: None)
 ```
 ### Index to Solr
 
-Once we have obtained `corenlp-out.jl` from above step, we need to index to solr using the ``indexer.py`` script.
+Once we have obtained `out.jl` from above step, we need to index to solr using the ``indexer.py`` script.
 
 **Note:** 
 use ``SOLR_URL=http://localhost:8983/solr/docs`` for production 
@@ -224,7 +232,7 @@ use ``SOLR_URL=http://localhost:8983/solr/docsdev`` for development
 Example:
 ```
 SOLR_URL=http://localhost:8983/solr/docsdev
-python $MTE_HOME/parser-indexer-py/src/parserindexer/indexer.py -i corenlp-out.jl -s $SOLR_URL
+python $MTE_HOME/parser-indexer-py/src/parserindexer/indexer.py out.jl -s $SOLR_URL
 ```
 **Note:**
 
