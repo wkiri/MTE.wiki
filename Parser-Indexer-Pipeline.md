@@ -186,9 +186,9 @@ pip install pycorenlp
 ### Parse PDFs
 ```
 find <pdf-dir> -name *.pdf > input-pdfs.list  # create a list of pdfs to be indexed
-# You will need to train these models or ask us for a copy of this one.
-NER_MODEL=$MTE_HOME/trained_models/ner_model_train_62r15v3_emt_gazette.ser.gz
-JSRE_MODEL=$MTE_HOME/trained_models/jSRE-lpsc15-merged-binary.model
+# The models are available in this git repo (hereafter referred to as $MTE_REPO)
+NER_MODEL=$MTE_REPO/trained_models/ner_model_train_62r15v3_emt_gazette.ser.gz
+JSRE_MODEL=$MTE_REPO/trained_models/jSRE-lpsc15-merged-binary.model
 # Parse them.
 PARSER=$MTE_HOME/parser-indexer-py/src/parserindexer/parse_all.py
 python $PARSER -n $NER_MODEL -j $JSRE_LOCATION -m $JSRE_MODEL -li input-pdfs.list -o out.jl
