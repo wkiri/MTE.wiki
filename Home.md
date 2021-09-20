@@ -14,7 +14,7 @@ The MTE system has three components:
         * Custom [CoreNLP NER](https://nlp.stanford.edu/software/CRF-NER.shtml) model
         * Custom [Python CRFSuite](https://python-crfsuite.readthedocs.io/en/latest/) model
      * Extract relations between entities (e.g., "contains") (using [jSRE](https://hlt-nlp.fbk.eu/technologies/jsre))
-  * [[How to generate an MTE database]]
+  * To generate an MTE database: see [detailed instructions](https://github.com/wkiri/MTE/blob/master/src/README.md)
 
 ## Web Interface
   * [[MTE Web Interface]] - including how to update it with changes
