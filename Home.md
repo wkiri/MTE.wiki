@@ -2,7 +2,7 @@
 
 The MTE system has three components:
 
-1. The MTE database (stored as an [SQLite](https://www.sqlite.org/index.html) database)
+1. The MTE database (stored as an [SQLite](https://www.sqlite.org/index.html) database following the [[MTE Database Schema]]
 2. The MTE ingestion pipeline (which populates the database)
 3. The MTE user interface (website)
 
