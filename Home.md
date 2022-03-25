@@ -17,8 +17,5 @@ The MTE system has three components:
   * To generate an MTE database: see [detailed instructions](https://github.com/wkiri/MTE/blob/master/src/README.md)
   * [[MTE Wishlist]] - ideas for future improvements
 
-## Web Interface
-  * [[MTE Web Interface]] - including how to update it with changes
-
 ## Howto
   * [[Update CoreNLP NER]] and restart the CoreNLP server
